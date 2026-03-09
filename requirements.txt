@@ -1,0 +1,12 @@
+# === Core ===
+streamlit>=1.30.0
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+
+# === Note ===
+# 全モジュールはPython標準ライブラリ + 上記4パッケージのみで動作します。
+# scipy / numpy / pandas は明示的には不要（streamlitが内部で使用）。
+#
+# === 開発時のみ（テスト実行） ===
+# pip install pytest pytest-cov

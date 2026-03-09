@@ -1,0 +1,25 @@
+# 1. ディレクトリ構造を作成
+mkdir BoatOdds
+cd BoatOdds
+mkdir tests, knowledge, backtest, race_data_archive
+mkdir results_cache, odds_snapshots, kimarite_cache
+mkdir tide_cache, logs
+
+# 2. 上の表の #1～#17 を BoatOdds/ に配置
+#    （#17 は tests/ の中に）
+
+# 3. セットアップ
+pip install -r requirements.txt
+python config.py init
+
+# 4. 動作確認
+pytest tests/test_all.py -v
+
+# 5. データ収集開始
+python historical_scraper.py --venue 住之江 --date 20260305
+
+# 6. 収集確認
+python historical_scraper.py --report
+
+# 7. 本番起動
+streamlit run app.py
